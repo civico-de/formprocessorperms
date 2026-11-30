@@ -1,8 +1,13 @@
 # Dev stack: `cd .docker && docker compose up -d` (first boot installs + provisions;
-# `down -v` re-provisions). CiviCRM :8080 (admin/admin), maildev :1080, phpMyAdmin :8081.
+# `down -v` re-provisions). CiviCRM http://formprocessorperms.localhost (admin/admin),
+# maildev http://mail.formprocessorperms.localhost, through civikitchen's ckup proxy.
 
 # Unnamed .docker/ stacks all become project "docker" and share volumes across checkouts.
 name: formprocessorperms
+
+# maildev, phpMyAdmin and the browser; civikitchen keeps their versions.
+include:
+  - docker-compose.sidecars.yml
 
 services:
   app:
@@ -13,16 +18,21 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    ports:
-      - "8080:80"
+    # ckup's proxy routes this name to the container's port 80. Every router
+    # name ends in its service's suffix, so no two stacks share one.
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME}-app.rule=Host(`${COMPOSE_PROJECT_NAME}.localhost`)
+      - traefik.http.services.${COMPOSE_PROJECT_NAME}-app.loadbalancer.server.port=80
+      - civikitchen.url=http://${COMPOSE_PROJECT_NAME}.localhost
     environment:
       CIVICRM_AUTO_INSTALL: "1"
       CIVICRM_DB_HOST: db
       CIVICRM_DB_NAME: civicrm
       CIVICRM_DB_USER: civicrm
       CIVICRM_DB_PASSWORD: civicrm
-      # Must match the host:port opened in the browser (asset URLs).
-      CIVIKITCHEN_SITE_URL: "http://localhost:8080"
+      # Must match the address opened in the browser (asset URLs).
+      CIVIKITCHEN_SITE_URL: "http://${COMPOSE_PROJECT_NAME}.localhost"
       CIVIKITCHEN_DEMO_USER: admin
       # Dependencies, config, seed records and API users: profiles/dev/profile.json.
       CIVIKITCHEN_PROFILE: dev
@@ -58,21 +68,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-
-  maildev:
-    image: maildev/maildev:2.1.0
-    ports:
-      - "1080:1080"
-      - "1025:1025"
-
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin:5.2.2
-    depends_on:
-      - db
-    ports:
-      - "8081:80"
-    environment:
-      PMA_HOST: db
 
 volumes:
   db-data:
