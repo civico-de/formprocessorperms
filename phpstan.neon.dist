@@ -30,7 +30,8 @@ parameters:
 	#	# - /var/www/html/core/ext/civi_mail
 	#	# - /var/www/html/core/ext/flexmailer/src
 	bootstrapFiles:
-		- phpstanBootstrap.php
+		# Core, its ext packages and the info.xml <requires>, shipped in the image.
+		- /opt/civikitchen/toolbelt/phpstan-config/bootstrap.php
 	civikitchen:
 		# Table belongs to the form_processor extension, not to core or to us,
 		# so ck.sql.unknownTable cannot find it in any catalog.
