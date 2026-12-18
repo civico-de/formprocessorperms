@@ -4,6 +4,8 @@ title: Form Processor Permissions
 
 # Form Processor Permissions
 
+![Form Processor permissions become available for role assignment.](images/cover.png)
+
 Form Processor lets each processor require its own permission for API calls. It checks that permission but never registers it with CiviCRM. On Standalone, saving a role then silently drops the permission, and every API call to the processor fails with "Authorization failed". On Drupal, the permission is missing from the permissions screen.
 
 This extension registers the permission of every form processor that has one. Each appears in the permission list as "Form Processor: <processor title>" and can be assigned to roles like any other permission.

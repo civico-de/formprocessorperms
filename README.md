@@ -1,3 +1,5 @@
+![Form Processor permissions become available for role assignment.](docs/handbook/images/cover.png)
+
 # formprocessorperms
 
 Registers the per-processor permission strings of the

@@ -4,6 +4,8 @@ title: Form-Processor-Berechtigungen
 
 # Form-Processor-Berechtigungen
 
+![Die Berechtigungen einzelner Form Processors lassen sich Rollen zuweisen.](images/cover.png)
+
 Im Form Processor kann jeder Prozessor eine eigene Berechtigung für API-Aufrufe verlangen. Er prüft diese Berechtigung, meldet sie aber nie bei CiviCRM an. Auf Standalone verwirft das Speichern einer Rolle die Berechtigung dann stillschweigend, und jeder API-Aufruf des Prozessors scheitert mit „Authorization failed“. Unter Drupal fehlt die Berechtigung auf der Berechtigungsseite.
 
 Diese Extension meldet die Berechtigung jedes Form Processors an, der eine hat. Sie erscheint in der Berechtigungsliste als „Form Processor: <Titel des Prozessors>“ und lässt sich Rollen zuweisen wie jede andere Berechtigung.
