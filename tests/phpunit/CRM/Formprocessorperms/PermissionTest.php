@@ -51,4 +51,27 @@ class CRM_Formprocessorperms_PermissionTest extends TestCase implements Headless
     $this->assertArrayNotHasKey('', $permissions);
   }
 
+  public function testReservedNamesDoNotOverridePermissions(): void {
+    $reserved = [
+      'administer CiviCRM',
+      'access CiviEvent',
+      'cms:administer users',
+      CRM_Core_Permission::ALWAYS_ALLOW_PERMISSION,
+      CRM_Core_Permission::ALWAYS_DENY_PERMISSION,
+      CRM_Core_Permission::ANY_AUTHENTICATED_CONTACT,
+    ];
+    \Civi::$statics['formprocessorperms']['permissions'] = array_fill_keys($reserved, 'Fixture');
+    try {
+      $permissions = [];
+      formprocessorperms_civicrm_permission($permissions);
+      self::assertSame([], $permissions);
+      \Civi::$statics['formprocessorperms']['permissions']['custom:submit'] = 'Submit';
+      formprocessorperms_civicrm_permission($permissions);
+      self::assertSame(['custom:submit'], array_keys($permissions));
+    }
+    finally {
+      unset(\Civi::$statics['formprocessorperms']);
+    }
+  }
+
 }

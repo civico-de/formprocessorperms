@@ -70,7 +70,21 @@ function formprocessorperms_civicrm_permission(array &$permissions): void {
       }
     }
   }
+  if ($cache === []) {
+    return;
+  }
+  // Core merges module definitions over its own after this hook runs.
+  $reserved = CRM_Core_Permission::getCorePermissions();
+  foreach (CRM_Core_Component::getComponents() as $component) {
+    $reserved += $component->getPermissions() ?: [];
+  }
   foreach ($cache as $perm => $title) {
+    if (
+      isset($reserved[$perm])
+      || preg_match('/^(?:[@*]|cms:|WordPress:|Drupal:|Joomla:|has user role )/', (string) $perm)
+    ) {
+      continue;
+    }
     $permissions[$perm] ??= [
       'label' => E::ts('Form Processor: %1', [1 => $title]),
       'description' => E::ts('Invoke the "%1" form processor via the API.', [1 => $title]),
