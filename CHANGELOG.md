@@ -2,9 +2,15 @@
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-30
+
 ### Changed
 
 - The manual lives in `docs/handbook/`. CiviCRM shows it with handbook 0.5.0 or newer.
+
+### Security
+
+- Form processors now preserve built-in permission definitions, including implied permissions and restrictions for disabled components.
 
 ## [2.0.0] - 2026-11-14
 
@@ -33,6 +39,7 @@
 - A failing query for the configured permission strings is reported instead of being silently
   ignored.
 
-[Unreleased]: https://github.com/civico-de/formprocessorperms/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/civico-de/formprocessorperms/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/civico-de/formprocessorperms/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/civico-de/formprocessorperms/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/civico-de/formprocessorperms/releases/tag/v1.0.1
